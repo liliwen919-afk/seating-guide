@@ -93,24 +93,11 @@
         border-radius: 8px; padding: 0 14px; font-size: 14px; cursor: pointer;
         min-height: 40px; font-family: inherit;
       }
-      .suggest {
-        position: absolute; left: 0; right: 0; top: calc(100% + 6px);
-        background: var(--surface); border: 1px solid var(--line);
-        border-radius: 12px; box-shadow: var(--shadow); overflow: hidden;
-        display: none;
+      #goBtn {
+        flex: none; border: 0; background: var(--accent); color: var(--accent-ink);
+        border-radius: 8px; padding: 0 18px; font-size: 15px; font-weight: 600; cursor: pointer;
+        min-height: 40px; font-family: inherit;
       }
-      .suggest.open { display: block; }
-      .suggest button {
-        display: flex; width: 100%; align-items: baseline; gap: 10px;
-        background: none; border: 0; border-bottom: 1px solid var(--line);
-        padding: 12px 16px; font-size: 16px; color: var(--ink);
-        cursor: pointer; text-align: left; font-family: inherit; min-height: 48px;
-      }
-      .suggest button:last-child { border-bottom: 0; }
-      .suggest button:active, .suggest button:hover { background: var(--surface-2); }
-      .suggest .code { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
-      .suggest .where { color: var(--ink-soft); font-size: 13px; margin-left: auto; }
-      .suggest .none { padding: 14px 16px; color: var(--ink-soft); font-size: 15px; }
 
       /* ---------- 指引卡 ---------- */
       .guide {
@@ -119,10 +106,16 @@
         box-shadow: var(--shadow);
       }
       .guide.empty { color: var(--ink-soft); font-size: 15px; text-align: center; padding: 20px 18px; }
+      .guide .zone-big {
+        display: inline-block; margin-top: 10px; padding: 6px 16px;
+        background: var(--accent); color: var(--accent-ink);
+        border-radius: 8px; font-size: 20px; font-weight: 700; letter-spacing: .06em;
+      }
+      .guide .seatno { font-size: 17px; font-weight: 600; color: var(--ink); }
       .guide .who { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
       .guide .name { font-size: 24px; font-weight: 700; font-family: "Songti SC", "STSong", serif; }
       .guide .seatno {
-        font-size: 24px; font-weight: 700; color: var(--accent);
+        font-size: 17px; font-weight: 600; color: var(--ink);
         font-variant-numeric: tabular-nums;
       }
       .guide .zone { color: var(--ink-soft); font-size: 14px; }
@@ -142,111 +135,64 @@
         border-left: 2px dotted var(--line);
       }
 
-      /* ---------- 座位图 ---------- */
+      /* ---------- 区域图 ---------- */
       .hall-card {
         background: var(--surface); border: 1px solid var(--line);
         border-radius: 14px; padding: 18px 14px 14px; box-shadow: var(--shadow);
       }
+      .hall-title {
+        font-family: "Songti SC", "STSong", serif; font-size: 17px; font-weight: 700;
+        margin: 0 0 4px;
+      }
+      .hall-hint { color: var(--ink-soft); font-size: 13px; margin: 0 0 12px; }
       .stage {
         background: var(--stage); color: var(--stage-ink);
         text-align: center; border-radius: 8px; padding: 12px 8px;
         font-family: "Songti SC", "STSong", serif;
-        font-size: 18px; letter-spacing: .5em; text-indent: .5em; margin-bottom: 6px;
+        font-size: 18px; letter-spacing: .5em; text-indent: .5em; margin-bottom: 10px;
       }
       .stage small { display: block; letter-spacing: .12em; text-indent: .12em; font-size: 11px; opacity: .75; font-family: inherit; margin-top: 2px; }
-      #hall { position: relative; }
-      #routeSvg {
-        position: absolute; inset: 0; width: 100%; height: 100%;
-        pointer-events: none; z-index: 5; overflow: visible;
+      .zone-map { display: flex; gap: 8px; align-items: stretch; }
+      .zone-block {
+        flex: 1; border: 1.5px dashed var(--seat-line); border-radius: 10px;
+        background: var(--seat); color: var(--seat-ink);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 4px; padding: 26px 8px; text-align: center;
       }
-      #routePath {
-        fill: none; stroke: var(--accent); stroke-width: 3.5;
-        stroke-linecap: round; stroke-linejoin: round;
-        stroke-dasharray: 9 7;
+      .zone-block .zname { font-size: 20px; font-weight: 700; letter-spacing: .1em; }
+      .zone-block .zsub { font-size: 12px; color: var(--ink-soft); }
+      .zone-block.on {
+        border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink);
       }
+      .zone-block.on .zsub { color: var(--accent-ink); opacity: .85; }
       @media (prefers-reduced-motion: no-preference) {
-        #routePath { animation: march 1.1s linear infinite; }
-        @keyframes march { to { stroke-dashoffset: -16; } }
-        .seat.selected { animation: pulse 1.6s ease-in-out infinite; }
+        .zone-block.on { animation: pulse 1.6s ease-in-out infinite; }
         @keyframes pulse {
           0%, 100% { box-shadow: 0 0 0 0 rgba(156, 61, 30, .45); }
           50% { box-shadow: 0 0 0 7px rgba(156, 61, 30, 0); }
         }
       }
-      .rowline { display: flex; align-items: stretch; gap: 6px; margin-top: 10px; }
-      .rowlabel {
-        flex: none; width: 30px; display: flex; align-items: center; justify-content: center;
-        color: var(--ink-soft); font-size: 12px; writing-mode: vertical-rl; letter-spacing: .2em;
+      .zone-aisle {
+        flex: none; width: 34px; display: flex; align-items: center; justify-content: center;
       }
-      .rowlabel.r { order: 2; }
-      .seats { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr) 0.55fr repeat(4, 1fr); gap: 5px; }
-      .aisle { display: flex; align-items: center; justify-content: center; }
-      .aisle span {
-        writing-mode: vertical-rl; font-size: 10px; letter-spacing: .3em; color: var(--ink-soft);
+      .zone-aisle span {
+        writing-mode: vertical-rl; font-size: 11px; letter-spacing: .35em; color: var(--ink-soft);
       }
-      .seat {
-        appearance: none; border: 1px solid var(--seat-line); background: var(--seat);
-        color: var(--seat-ink); border-radius: 7px 7px 3px 3px;
-        padding: 5px 1px 4px; cursor: pointer; min-height: 46px;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-        font-family: inherit; position: relative; z-index: 1;
-      }
-      .seat .no { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
-      .seat .nm { font-size: 11px; line-height: 1.2; color: var(--ink-soft); white-space: nowrap; }
-      .seat:active { background: var(--surface-2); }
-      .seat.selected {
-        background: var(--accent); border-color: var(--accent); color: var(--accent-ink); z-index: 6;
-      }
-      .seat.selected .nm { color: var(--accent-ink); opacity: .9; }
-      .seat.vacant { border-style: dashed; background: transparent; cursor: default; }
-      .seat.vacant .nm, .seat.vacant .no { color: var(--ink-soft); font-weight: 400; }
-      .seat.dim { opacity: .38; }
       .entrance {
-        margin: 16px auto 2px; width: fit-content; text-align: center;
+        margin: 14px auto 2px; width: fit-content; text-align: center;
         color: var(--ink-soft); font-size: 13px;
       }
       .entrance .door {
         border: 2px solid var(--gold); border-bottom: 0; border-radius: 8px 8px 0 0;
         padding: 5px 22px 3px; color: var(--gold); font-weight: 700; letter-spacing: .3em; text-indent: .3em;
       }
-      .legend {
-        display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px;
-        font-size: 13px; color: var(--ink-soft);
-      }
-      .legend i {
-        display: inline-block; width: 14px; height: 14px; border-radius: 4px;
-        vertical-align: -2px; margin-right: 6px; border: 1px solid var(--seat-line); background: var(--seat);
-      }
-      .legend i.sel { background: var(--accent); border-color: var(--accent); }
-      .legend i.vac { background: transparent; border-style: dashed; }
-      .legend .count { margin-left: auto; }
-
-      /* ---------- 名单 ---------- */
-      h2 {
-        font-family: "Songti SC", "STSong", serif; font-size: 20px;
-        margin: 30px 0 4px;
-      }
-      .roster-note { color: var(--ink-soft); font-size: 13px; margin: 0 0 10px; }
-      .roster-row { display: flex; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); align-items: baseline; }
-      .roster-row .rl { flex: none; width: 52px; color: var(--ink-soft); font-size: 13px; }
-      .roster-names { display: flex; flex-wrap: wrap; gap: 6px; }
-      .chip {
-        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
-        border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer;
-        min-height: 36px; font-family: inherit;
-      }
-      .chip b { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 4px; }
-      .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-      .chip.on b { color: var(--accent-ink); }
 
       footer { margin-top: 34px; text-align: center; color: var(--ink-soft); font-size: 12.5px; }
 
       @media (max-width: 620px) {
-        .seat { min-height: 46px; padding: 4px 0 3px; }
-        .seat .no { font-size: 12px; }
-        .seat .nm { font-size: 10px; letter-spacing: -.02em; }
-        .rowlabel { width: 20px; font-size: 11px; }
-        .aisle span { display: none; }
+        .zone-block { padding: 20px 6px; }
+        .zone-block .zname { font-size: 18px; }
+        .zone-aisle { width: 24px; }
         .wrap { padding: 14px 10px 48px; }
         .hall-card { padding: 14px 8px 10px; }
       }
@@ -263,34 +209,33 @@
       <div class="search-box">
         <div class="search-inner">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          <input id="q" type="search" placeholder="输入姓名查座位，如：王建国" autocomplete="off" aria-label="输入姓名查座位" />
+          <input id="q" type="search" placeholder="输入自己的完整姓名查座位" autocomplete="off" aria-label="输入自己的完整姓名查座位" />
           <button id="clearBtn" type="button" hidden>清除</button>
+          <button id="goBtn" type="button">查询</button>
         </div>
-        <div class="suggest" id="suggest" role="listbox"></div>
       </div>
 
       <section class="guide empty" id="guide" aria-live="polite">
-        在上方输入姓名，或直接点座位图里的任意座位，就能看到座位编号和入场路线。
+        在上方输入自己的姓名，就能看到你所在的区域和座位。
       </section>
 
-      <section class="hall-card" aria-label="座位图">
+      <section class="hall-card" aria-label="会场区域图">
+        <p class="hall-title">会场区域图</p>
+        <p class="hall-hint">查到姓名后，你所在的区域会在下方图里亮起来。</p>
         <div class="stage">主 席 台<small>STAGE</small></div>
-        <div id="hall">
-          <svg id="routeSvg" aria-hidden="true"><path id="routePath" d=""/></svg>
-          <div id="seatRows"></div>
-          <div class="entrance"><div class="door">入 口</div>从大礼堂正门进入</div>
+        <div class="zone-map">
+          <div class="zone-block" id="zoneLeft">
+            <span class="zname">左 区</span>
+            <span class="zsub">过道左侧 · 每排 01–04 号</span>
+          </div>
+          <div class="zone-aisle"><span>中间过道</span></div>
+          <div class="zone-block" id="zoneRight">
+            <span class="zname">右 区</span>
+            <span class="zsub">过道右侧 · 每排 05–08 号</span>
+          </div>
         </div>
-        <div class="legend">
-          <span><i></i>已安排座位</span>
-          <span><i class="sel"></i>你的座位</span>
-          <span><i class="vac"></i>空位</span>
-          <span class="count" id="countText"></span>
-        </div>
+        <div class="entrance"><div class="door">入 口</div>从大礼堂正门进入</div>
       </section>
-
-      <h2>参会名单（按排）</h2>
-      <p class="roster-note">点名字同样可以定位到座位图。</p>
-      <div id="roster"></div>
 
       <footer>本页为测试演示，姓名与座位均为虚构。正式使用时换上真实名单即可。</footer>
     </div>
@@ -310,104 +255,25 @@
         ["邸建平","明淑珍","蔺文杰","蒙丽萍","纪天翔","简春梅", null, null]
       ];
 
-      var seats = [];   // {row, col, no, code, name, el}
-      var seatRowsEl = document.getElementById('seatRows');
-      var rosterEl = document.getElementById('roster');
+      // 名单只用于按姓名查询，不渲染到页面上：页面只显示查询者本人的区域和座位
+      var seats = [];   // {row, col, no, code, name}
       var guideEl = document.getElementById('guide');
-      var hallEl = document.getElementById('hall');
-      var routePath = document.getElementById('routePath');
+      var zoneLeftEl = document.getElementById('zoneLeft');
+      var zoneRightEl = document.getElementById('zoneRight');
       var selected = null;
 
       function pad(n){ return (n < 10 ? '0' : '') + n; }
 
       NAMES.forEach(function(rowNames, r){
         var row = r + 1;
-        var rowline = document.createElement('div');
-        rowline.className = 'rowline';
-
-        var labelL = document.createElement('div');
-        labelL.className = 'rowlabel';
-        labelL.textContent = '第' + row + '排';
-        rowline.appendChild(labelL);
-
-        var grid = document.createElement('div');
-        grid.className = 'seats';
-
         rowNames.forEach(function(name, c){
+          if (!name) return;
           var col = c + 1;
-          if (col === 5) {
-            var aisle = document.createElement('div');
-            aisle.className = 'aisle';
-            if (row === 5) {
-              var s = document.createElement('span');
-              s.textContent = '过道';
-              aisle.appendChild(s);
-            }
-            grid.appendChild(aisle);
-          }
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'seat' + (name ? '' : ' vacant');
-          var noSpan = document.createElement('span');
-          noSpan.className = 'no';
-          noSpan.textContent = pad(col);
-          var nmSpan = document.createElement('span');
-          nmSpan.className = 'nm';
-          nmSpan.textContent = name || '空位';
-          btn.appendChild(noSpan);
-          btn.appendChild(nmSpan);
-          var seat = { row: row, col: col, no: pad(col), code: row + '-' + pad(col), name: name, el: btn };
-          if (name) {
-            btn.setAttribute('aria-label', '第' + row + '排 ' + pad(col) + '号，' + name);
-            btn.addEventListener('click', function(){ selectSeat(seat, true); });
-          } else {
-            btn.disabled = true;
-            btn.setAttribute('aria-label', '第' + row + '排 ' + pad(col) + '号，空位');
-          }
-          seats.push(seat);
-          grid.appendChild(btn);
+          seats.push({ row: row, col: col, no: pad(col), code: row + '-' + pad(col), name: name });
         });
-
-        rowline.appendChild(grid);
-
-        var labelR = document.createElement('div');
-        labelR.className = 'rowlabel r';
-        labelR.textContent = '第' + row + '排';
-        rowline.appendChild(labelR);
-
-        seatRowsEl.appendChild(rowline);
-
-        // 名单行
-        var rr = document.createElement('div');
-        rr.className = 'roster-row';
-        var rl = document.createElement('div');
-        rl.className = 'rl';
-        rl.textContent = '第 ' + row + ' 排';
-        rr.appendChild(rl);
-        var namesBox = document.createElement('div');
-        namesBox.className = 'roster-names';
-        seats.filter(function(s){ return s.row === row && s.name; }).forEach(function(s){
-          var chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'chip';
-          chip.dataset.code = s.code;
-          var b = document.createElement('b');
-          b.textContent = s.no;
-          chip.appendChild(b);
-          chip.appendChild(document.createTextNode(s.name));
-          chip.addEventListener('click', function(){ selectSeat(s, true); });
-          namesBox.appendChild(chip);
-        });
-        rr.appendChild(namesBox);
-        rosterEl.appendChild(rr);
       });
 
-      var total = seats.length;
-      var filled = seats.filter(function(s){ return s.name; }).length;
-      document.getElementById('countText').textContent =
-        '共 ' + total + ' 个座位 · ' + filled + ' 人 · ' + (total - filled) + ' 个空位';
-
-      // ===== 选中座位 + 路线 =====
+      // ===== 查询结果：只显示本人区域 + 本人座位 =====
       function zoneOf(seat){ return seat.col <= 4 ? '左区' : '右区'; }
       function sideText(seat){
         // 从过道往座位方向数，是第几个
@@ -415,127 +281,74 @@
         return n;
       }
 
-      function drawRoute(seat){
-        var hallRect = hallEl.getBoundingClientRect();
-        var seatRect = seat.el.getBoundingClientRect();
-        var sx = seatRect.left + seatRect.width / 2 - hallRect.left;
-        var sy = seatRect.top + seatRect.height / 2 - hallRect.top;
-        var aisleX = hallRect.width / 2;
-        var startY = hallRect.height - 6;
-        // 入口（底部中间）→ 沿过道上行到该排 → 横向到座位
-        var d = 'M ' + aisleX + ' ' + startY +
-                ' L ' + aisleX + ' ' + sy +
-                ' L ' + sx + ' ' + sy;
-        routePath.setAttribute('d', d);
-      }
-
-      function clearRoute(){ routePath.setAttribute('d', ''); }
-
       function selectSeat(seat, scroll){
-        if (selected) selected.el.classList.remove('selected');
         selected = seat;
-        seats.forEach(function(s){ s.el.classList.toggle('dim', !!seat && s !== seat); });
-        seat.el.classList.add('selected');
-        document.querySelectorAll('.chip').forEach(function(ch){
-          ch.classList.toggle('on', ch.dataset.code === seat.code);
-        });
-
         var zone = zoneOf(seat);
         var nth = sideText(seat);
         var dirWord = seat.col <= 4 ? '左转' : '右转';
+        zoneLeftEl.classList.toggle('on', seat.col <= 4);
+        zoneRightEl.classList.toggle('on', seat.col > 4);
+
         guideEl.className = 'guide';
         guideEl.innerHTML =
           '<div class="who"><span class="name"></span>' +
-          '<span class="seatno">第 ' + seat.row + ' 排 ' + seat.no + ' 号</span>' +
-          '<span class="zone">编号 ' + seat.code + ' · ' + zone + '</span></div>' +
+          '<span class="seatno">第 ' + seat.row + ' 排 ' + seat.no + ' 号</span></div>' +
+          '<div><span class="zone-big">' + zone + '</span></div>' +
           '<ol class="steps">' +
-          '<li>从大礼堂正门（座位图下方入口）进入会场。</li>' +
+          '<li>从大礼堂正门（区域图下方入口）进入会场。</li>' +
           '<li>沿中间过道往前走，走到<b>第 ' + seat.row + ' 排</b>。</li>' +
-          '<li>在第 ' + seat.row + ' 排' + dirWord + '进入' + zone + '，从过道边数第 <b>' + nth + '</b> 个座位就是你的位置。</li>' +
+          '<li>在第 ' + seat.row + ' 排' + dirWord + '进入<b>' + zone + '</b>，从过道边数第 <b>' + nth + '</b> 个座位就是你的位置。</li>' +
           '</ol>';
         guideEl.querySelector('.name').textContent = seat.name;
 
-        drawRoute(seat);
         if (scroll) {
-          seat.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          guideEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       }
 
       function clearSelection(){
-        if (selected) selected.el.classList.remove('selected');
         selected = null;
-        seats.forEach(function(s){ s.el.classList.remove('dim'); });
-        document.querySelectorAll('.chip').forEach(function(ch){ ch.classList.remove('on'); });
-        clearRoute();
+        zoneLeftEl.classList.remove('on');
+        zoneRightEl.classList.remove('on');
         guideEl.className = 'guide empty';
-        guideEl.textContent = '在上方输入姓名，或直接点座位图里的任意座位，就能看到座位编号和入场路线。';
+        guideEl.textContent = '在上方输入自己的姓名，就能看到你所在的区域和座位。';
       }
 
-      // ===== 搜索 =====
+      // ===== 查询：必须输入完整姓名、精确匹配才出结果，不做联想提示，避免顺手带出他人信息 =====
       var q = document.getElementById('q');
-      var suggest = document.getElementById('suggest');
       var clearBtn = document.getElementById('clearBtn');
+      var goBtn = document.getElementById('goBtn');
 
-      function closeSuggest(){ suggest.classList.remove('open'); suggest.innerHTML = ''; }
-
-      function doSearch(){
+      function lookup(){
         var kw = q.value.trim();
-        clearBtn.hidden = !kw;
-        if (!kw) { closeSuggest(); return; }
-        var hits = seats.filter(function(s){ return s.name && s.name.indexOf(kw) !== -1; });
-        suggest.innerHTML = '';
-        if (!hits.length) {
-          var none = document.createElement('div');
-          none.className = 'none';
-          none.textContent = '没找到「' + kw + '」，请核对姓名。';
-          suggest.appendChild(none);
-        } else {
-          hits.slice(0, 8).forEach(function(s){
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.setAttribute('role', 'option');
-            var nm = document.createElement('span'); nm.textContent = s.name;
-            var cd = document.createElement('span'); cd.className = 'code'; cd.textContent = s.code;
-            var wh = document.createElement('span'); wh.className = 'where';
-            wh.textContent = '第 ' + s.row + ' 排 ' + s.no + ' 号 · ' + zoneOf(s);
-            b.appendChild(nm); b.appendChild(cd); b.appendChild(wh);
-            b.addEventListener('click', function(){
-              q.value = s.name;
-              closeSuggest();
-              selectSeat(s, true);
-            });
-            suggest.appendChild(b);
-          });
+        if (!kw) return;
+        var hit = null;
+        for (var i = 0; i < seats.length; i++) {
+          if (seats[i].name === kw) { hit = seats[i]; break; }
         }
-        suggest.classList.add('open');
+        if (hit) {
+          selectSeat(hit, true);
+        } else {
+          selected = null;
+          zoneLeftEl.classList.remove('on');
+          zoneRightEl.classList.remove('on');
+          guideEl.className = 'guide empty';
+          guideEl.textContent = '没找到「' + kw + '」，请核对姓名、输入完整姓名后再查。';
+        }
       }
 
-      q.addEventListener('input', doSearch);
-      q.addEventListener('focus', doSearch);
+      q.addEventListener('input', function(){ clearBtn.hidden = !q.value.trim(); });
       q.addEventListener('keydown', function(e){
-        if (e.key === 'Enter') {
-          var kw = q.value.trim();
-          var hit = seats.filter(function(s){ return s.name && s.name.indexOf(kw) !== -1; })[0];
-          if (hit) { q.value = hit.name; closeSuggest(); selectSeat(hit, true); }
-        }
-        if (e.key === 'Escape') closeSuggest();
+        if (e.key === 'Enter') { e.preventDefault(); lookup(); }
       });
-      document.addEventListener('click', function(e){
-        if (!e.target.closest('.search-box')) closeSuggest();
-      });
+      goBtn.addEventListener('click', lookup);
       clearBtn.addEventListener('click', function(){
         q.value = '';
         clearBtn.hidden = true;
-        closeSuggest();
         clearSelection();
         q.focus();
       });
 
-      var resizeTimer = null;
-      window.addEventListener('resize', function(){
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function(){ if (selected) drawRoute(selected); }, 120);
-      });
     </script>
   </body>
 </html>
